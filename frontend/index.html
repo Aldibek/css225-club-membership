@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ClubHub — discover and join student clubs on campus.">
+  <title>Explore clubs · ClubHub</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/pages/clubs.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+  <main id="main">
+    <section class="hero">
+      <div class="container hero__inner">
+        <p class="eyebrow">Student Club Membership</p>
+        <h1 class="hero__title">Find your people on campus</h1>
+        <p class="hero__text">Browse student clubs, apply in one click and track your applications. Leaders review requests and manage members in one place.</p>
+        <div class="hero__actions" id="hero-actions"></div>
+        <dl class="hero__stats" id="hero-stats" aria-live="polite"></dl>
+      </div>
+    </section>
+
+    <section class="container section" aria-labelledby="directory-title">
+      <div class="section__head">
+        <h2 id="directory-title">Club directory</h2>
+        <p class="muted" id="result-count" aria-live="polite"></p>
+      </div>
+
+      <form class="toolbar" id="filters" role="search" aria-label="Filter clubs">
+        <label class="search">
+          <span class="sr-only">Search clubs</span>
+          <input type="search" name="search" id="search" placeholder="Search by name or description…" maxlength="100" autocomplete="off">
+        </label>
+        <label class="switch">
+          <input type="checkbox" name="recruiting" id="recruiting">
+          <span class="switch__track" aria-hidden="true"></span>
+          <span>Recruiting only</span>
+        </label>
+      </form>
+      <div class="chips" id="category-chips" role="group" aria-label="Filter by category"></div>
+
+      <div class="grid" id="club-grid" aria-live="polite"></div>
+      <nav class="pagination" id="pagination" aria-label="Pagination"></nav>
+    </section>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>

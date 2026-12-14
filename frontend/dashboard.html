@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="ClubHub — discover and join student clubs on campus.">
+  <title>Leader dashboard · ClubHub</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/css/styles.css">
+  <script src="/js/theme.js"></script>
+  <script type="module" src="/js/pages/dashboard.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header id="site-header" class="site-header"></header>
+  <main id="main" class="container section">
+    <div class="page-head">
+      <div>
+        <p class="eyebrow">Leader tools</p>
+        <h1>Leader dashboard</h1>
+        <p class="muted">Create clubs, review applications and manage members.</p>
+      </div>
+      <button class="btn btn--primary" type="button" id="new-club-btn">New club</button>
+    </div>
+    <div class="dashboard" id="dashboard">
+      <aside class="dashboard__side" aria-labelledby="side-title">
+        <h2 class="sr-only" id="side-title">Your clubs</h2>
+        <div id="club-list" aria-live="polite"></div>
+      </aside>
+      <section class="dashboard__main card" id="club-panel" aria-live="polite"></section>
+    </div>
+  </main>
+  <footer id="site-footer"></footer>
+  <div id="toasts" class="toasts" role="status" aria-live="polite"></div>
+</body>
+</html>
