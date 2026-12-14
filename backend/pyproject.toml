@@ -1,0 +1,17 @@
+[project]
+name = "clubhub"
+version = "1.0.0"
+description = "CSS 225 final project: Student Club Membership"
+requires-python = ">=3.12"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra -q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "SIM"]
+ignore = ["B008"]
