@@ -62,8 +62,9 @@ Services  ── business rules + permission checks (services/*.py)
 SQLAlchemy 2.x ORM  ──►  PostgreSQL (constraints, partial unique index, migrations via Alembic)
 ```
 
-The frontend is served by the same FastAPI server (`StaticFiles`), so the browser talks to
-the API on the same origin and CORS is not needed.
+Locally the frontend (`public/`) is served by the same FastAPI server (`StaticFiles`); on Vercel
+it is served by the CDN and `/api/*` goes to the Python function. In both cases the browser talks
+to the API on the same origin, so CORS is not needed.
 
 ```
 .
@@ -82,11 +83,12 @@ the API on the same origin and CORS is not needed.
 │   ├── scripts/seed.py        # demonstration data
 │   ├── requirements*.txt
 │   └── .env.example
-├── frontend/
+├── public/                    # static frontend (Vercel serves this folder from its CDN)
 │   ├── index.html  club.html  login.html  register.html  my.html  dashboard.html
 │   ├── css/styles.css
 │   └── js/  api.js  auth.js  ui.js  layout.js  theme.js  pages/*.js
 ├── docs/ERD.md  docs/DEFENCE.md
+├── server.py  requirements.txt  vercel.json   # Vercel deployment
 └── Makefile
 ```
 
@@ -135,6 +137,25 @@ All accounts are fictional; the password for every account is **`Demo12345`**.
 | `alina@example.com` | Rejected by *Robotics Lab* (can re-apply), member of *Photography Collective* |
 | `timur@example.com` | Leader of *Chess Club* (not recruiting) |
 | `admin@example.com` | Admin: can manage every club |
+
+## Deployment (Vercel)
+
+The app runs on Vercel as one Python function (`server.py` → `backend/app/main.py`) plus static files
+from `public/`. The database is a hosted PostgreSQL (Neon, from the Vercel Marketplace).
+
+1. `vercel link`, then add a Neon Postgres database to the project (Storage → Neon). Vercel sets `DATABASE_URL`.
+2. Add `JWT_SECRET` in *Project → Settings → Environment Variables*.
+3. Create the tables and demo data from your machine (the URL is the Neon connection string):
+
+   ```bash
+   cd backend
+   .venv/bin/alembic -x db_url="$NEON_DATABASE_URL" upgrade head
+   DATABASE_URL="$NEON_DATABASE_URL" .venv/bin/python -m scripts.seed --reset
+   ```
+4. `vercel --prod`.
+
+`postgres://` URLs are converted to the `postgresql+psycopg://` driver automatically. On Vercel the app
+opens one connection per request (`NullPool`) and disables prepared statements for the connection pooler.
 
 ## Tests
 

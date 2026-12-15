@@ -1,0 +1,2 @@
+# Runtime dependencies for the Vercel deployment (same as backend/requirements.txt).
+-r backend/requirements.txt

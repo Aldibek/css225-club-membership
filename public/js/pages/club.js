@@ -42,7 +42,7 @@ function render(club) {
   const membersBox = h("div", { class: "members", id: "members" });
   root.replaceChildren(
     h("div", { class: "club-layout" },
-      h("article", { class: "club-main card" },
+      h("article", { class: `club-main card cat--${club.category}` },
         h("div", { class: "club-hero" },
           h("div", { class: "club-hero__badges" },
             categoryBadge(club.category, labels[club.category]),

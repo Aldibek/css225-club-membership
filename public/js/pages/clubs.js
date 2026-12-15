@@ -73,8 +73,16 @@ function renderChips() {
   );
 }
 
+function monogram(name) {
+  const words = name.split(/\s+/).filter((w) => /^[\p{L}\p{N}]/u.test(w));
+  return (words.length > 1 ? words[0][0] + words[1][0] : name.slice(0, 2)).toUpperCase();
+}
+
 function clubCard(club) {
-  return h("article", { class: "club-card" },
+  return h("article", { class: `club-card cat--${club.category}` },
+    h("div", { class: "club-card__cover", "aria-hidden": "true" },
+      h("span", { class: "club-card__mono", text: monogram(club.name) }),
+    ),
     h("div", { class: "club-card__top" },
       categoryBadge(club.category, categoryLabels[club.category]),
       club.is_recruiting

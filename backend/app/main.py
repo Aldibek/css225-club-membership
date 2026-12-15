@@ -95,6 +95,7 @@ app.include_router(me.router)
 app.include_router(clubs.router)
 app.include_router(applications.router)
 
-# The frontend is served by the same server, so no CORS is needed. Mounted last so /api wins.
-if FRONTEND_DIR.is_dir():
+# Locally the frontend is served by the same server (same origin, no CORS). Mounted last so
+# /api wins. On Vercel the public/ folder is served by the CDN instead.
+if FRONTEND_DIR.is_dir() and not settings.on_vercel:
     app.mount("/", StaticFiles(directory=FRONTEND_DIR, html=True), name="frontend")
