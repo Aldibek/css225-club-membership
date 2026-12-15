@@ -63,12 +63,14 @@
 }
 
 /* Category colours: bright fills with ink text in both themes. */
-.cat--academic { --cat: #4cc9f0; }
-.cat--technology { --cat: #b69cff; }
+.cat--creative { --cat: #ff8fc7; }
+.cat--music_performance { --cat: #ffa36c; }
+.cat--special_interest { --cat: #b69cff; }
+.cat--research { --cat: #4cc9f0; }
+.cat--leadership { --cat: #ffd23f; }
+.cat--debate { --cat: #ff7b7b; }
+.cat--charity { --cat: #7ee0d1; }
 .cat--sports { --cat: #3ddc97; }
-.cat--arts { --cat: #ff8fc7; }
-.cat--culture { --cat: #ffd23f; }
-.cat--volunteering { --cat: #7ee0d1; }
 .cat--other { --cat: #d9d4c7; }
 
 /* ---------- base ---------------------------------------------------------------------- */
@@ -419,6 +421,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 .member-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 0.65rem; grid-template-columns: repeat(auto-fill, minmax(min(100%, 240px), 1fr)); }
 .member-list--manage { grid-template-columns: 1fr; }
+.members__more { margin-top: 1rem; }
 .member { display: flex; align-items: center; gap: 0.75rem; padding: 0.7rem 0.85rem; border: var(--bw) solid var(--ink); border-radius: 14px; background: var(--surface); min-width: 0; }
 .member__info { display: flex; flex-direction: column; min-width: 0; flex: 1; }
 .member__info > * { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }

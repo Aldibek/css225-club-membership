@@ -4,7 +4,7 @@ def test_create_club_success(client, leader):
         json={
             "name": "  Robotics Club ",
             "description": "Build robots and compete in contests.",
-            "category": "technology",
+            "category": "special_interest",
         },
         headers=leader,
     )
@@ -35,7 +35,11 @@ def test_club_name_unique_case_insensitive(client, leader, make_club):
     make_club(leader, name="Chess Club")
     response = client.post(
         "/api/clubs",
-        json={"name": "chess club", "description": "Another chess club here.", "category": "arts"},
+        json={
+            "name": "chess club",
+            "description": "Another chess club here.",
+            "category": "creative",
+        },
         headers=leader,
     )
     assert response.status_code == 409
@@ -78,18 +82,18 @@ def test_admin_can_manage_any_club(client, club, user_factory, db):
     db.execute(update(User).where(User.email == "admin@example.com").values(role=UserRole.ADMIN))
     db.commit()
     response = client.patch(
-        f"/api/clubs/{club['id']}", json={"category": "culture"}, headers=admin_headers
+        f"/api/clubs/{club['id']}", json={"category": "charity"}, headers=admin_headers
     )
     assert response.status_code == 200
 
 
 def test_directory_search_and_filters(client, leader, make_club):
-    make_club(leader, name="Chess Club", category="academic")
+    make_club(leader, name="Chess Club", category="research")
     make_club(leader, name="Football Team", category="sports", description="Weekly 5v5 games.")
     make_club(
         leader,
         name="Drama Studio",
-        category="arts",
+        category="creative",
         description="Theatre rehearsals and shows.",
         is_recruiting=False,
     )
@@ -129,3 +133,30 @@ def test_my_led_clubs_counts(client, club, leader, student, user_factory):
     assert mine[0]["pending_count"] == 2
     assert mine[0]["member_count"] == 1
     assert client.get("/api/me/clubs", headers=student).json() == []
+
+
+def test_founded_year_saved_and_future_year_rejected(client, leader):
+    ok = client.post(
+        "/api/clubs",
+        json={
+            "name": "Qazaq Debate Club",
+            "description": "Kazakh-language debate club.",
+            "category": "debate",
+            "founded_year": 2011,
+        },
+        headers=leader,
+    )
+    assert ok.status_code == 201
+    assert ok.json()["founded_year"] == 2011
+    future = client.post(
+        "/api/clubs",
+        json={
+            "name": "Time Travellers",
+            "description": "A club from the future.",
+            "category": "other",
+            "founded_year": 2999,
+        },
+        headers=leader,
+    )
+    assert future.status_code == 422
+    assert future.json()["errors"][0]["field"] == "founded_year"

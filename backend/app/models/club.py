@@ -1,7 +1,17 @@
 import enum
 from typing import TYPE_CHECKING
 
-from sqlalchemy import Boolean, ForeignKey, Index, String, Text, func, true
+from sqlalchemy import (
+    Boolean,
+    CheckConstraint,
+    ForeignKey,
+    Index,
+    SmallInteger,
+    String,
+    Text,
+    func,
+    true,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 
 from app.db.base import Base
@@ -13,23 +23,30 @@ if TYPE_CHECKING:
 
 
 class ClubCategory(enum.StrEnum):
-    ACADEMIC = "academic"
-    TECHNOLOGY = "technology"
+    # Categories used by SDU Life (life.sdu.edu.kz) for clubs and events.
+    CREATIVE = "creative"
+    MUSIC_PERFORMANCE = "music_performance"
+    SPECIAL_INTEREST = "special_interest"
+    RESEARCH = "research"
+    LEADERSHIP = "leadership"
+    DEBATE = "debate"
+    CHARITY = "charity"
     SPORTS = "sports"
-    ARTS = "arts"
-    CULTURE = "culture"
-    VOLUNTEERING = "volunteering"
     OTHER = "other"
 
 
 class Club(TimestampMixin, Base):
     __tablename__ = "clubs"
+    __table_args__ = (
+        CheckConstraint("founded_year BETWEEN 1990 AND 2100", name="founded_year_range"),
+    )
     id: Mapped[int] = mapped_column(primary_key=True)
     name: Mapped[str] = mapped_column(String(80))
     description: Mapped[str] = mapped_column(Text)
     category: Mapped[ClubCategory] = mapped_column(
         pg_enum(ClubCategory, "club_category"), index=True
     )
+    founded_year: Mapped[int | None] = mapped_column(SmallInteger)
     is_recruiting: Mapped[bool] = mapped_column(Boolean, default=True, server_default=true())
     leader_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), index=True)
 

@@ -1,17 +1,26 @@
-from datetime import datetime
+from datetime import UTC, datetime
 
-from pydantic import BaseModel, Field, model_validator
+from pydantic import BaseModel, Field, field_validator, model_validator
 
 from app.models import Club, ClubCategory, MembershipStatus
 from app.schemas.common import InputModel, ORMModel
 from app.schemas.user import UserPublic
 
 
+def _check_year(year: int | None) -> int | None:
+    if year is not None and year > datetime.now(UTC).year:
+        raise ValueError("cannot be in the future")
+    return year
+
+
 class ClubCreate(InputModel):
     name: str = Field(min_length=3, max_length=80)
     description: str = Field(min_length=10, max_length=2000)
     category: ClubCategory
+    founded_year: int | None = Field(default=None, ge=1990)
     is_recruiting: bool = True
+
+    _year = field_validator("founded_year")(_check_year)
 
 
 class ClubUpdate(InputModel):
@@ -20,14 +29,17 @@ class ClubUpdate(InputModel):
     name: str | None = Field(default=None, min_length=3, max_length=80)
     description: str | None = Field(default=None, min_length=10, max_length=2000)
     category: ClubCategory | None = None
+    founded_year: int | None = Field(default=None, ge=1990)
     is_recruiting: bool | None = None
+
+    _year = field_validator("founded_year")(_check_year)
 
     @model_validator(mode="after")
     def no_nulls_and_not_empty(self) -> "ClubUpdate":
         if not self.model_fields_set:
             raise ValueError("Provide at least one field to update")
         for field in self.model_fields_set:
-            if getattr(self, field) is None:
+            if getattr(self, field) is None and field != "founded_year":
                 raise ValueError(f"{field} cannot be null")
         return self
 
@@ -43,6 +55,7 @@ class ClubRead(ORMModel):
     name: str
     description: str
     category: ClubCategory
+    founded_year: int | None
     is_recruiting: bool
     leader: UserPublic
     member_count: int = Field(description="Approved members plus the leader")
@@ -56,6 +69,7 @@ class ClubRead(ORMModel):
             "name": club.name,
             "description": club.description,
             "category": club.category,
+            "founded_year": club.founded_year,
             "is_recruiting": club.is_recruiting,
             "leader": UserPublic.model_validate(club.leader),
             "member_count": approved_count + 1,

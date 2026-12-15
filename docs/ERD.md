@@ -20,7 +20,8 @@ erDiagram
         int id PK
         varchar name "unique on lower(name)"
         text description
-        enum category "academic | technology | sports | arts | culture | volunteering | other"
+        enum category "creative | music_performance | special_interest | research | leadership | debate | charity | sports | other"
+        smallint founded_year "optional, 1990..current year"
         bool is_recruiting
         int leader_id FK "users.id, ON DELETE RESTRICT"
         timestamptz created_at

@@ -110,7 +110,7 @@ if (initLayout({ active: "dashboard", requireAuth: true })) {
               : h("span", { class: "badge badge--closed", text: "Not recruiting" }),
           ),
           h("h2", { class: "panel__title", text: club.name }),
-          h("p", { class: "muted small", text: `${pluralize(club.member_count, "member")} · created ${formatDate(club.created_at)}` }),
+          h("p", { class: "muted small", text: [pluralize(club.member_count, "member"), club.founded_year ? `founded ${club.founded_year}` : null].filter(Boolean).join(" · ") }),
         ),
         h("a", { class: "btn btn--ghost btn--sm", href: `/club.html?id=${club.id}` }, "View public page", icon("arrowRight")),
       ),
@@ -306,6 +306,11 @@ if (initLayout({ active: "dashboard", requireAuth: true })) {
       h("option", { value: "", text: "Choose a category…", disabled: true, selected: !club }),
       categories.map((c) => h("option", { value: c.value, text: c.label, selected: club?.category === c.value })),
     );
+    const founded = h("input", {
+      id: `${p}founded`, name: "founded_year", type: "number", min: "1990", max: String(new Date().getFullYear()),
+      inputmode: "numeric", placeholder: "e.g. 2011", "aria-describedby": "founded_year-error",
+    });
+    founded.value = club?.founded_year ?? "";
     const recruiting = h("input", { type: "checkbox", name: "is_recruiting", id: `${p}recruiting` });
     recruiting.checked = club ? club.is_recruiting : true;
     const submit = h("button", { class: "btn btn--primary", type: "submit" }, submitText);
@@ -314,6 +319,7 @@ if (initLayout({ active: "dashboard", requireAuth: true })) {
       h("div", { class: "form-error", role: "alert", tabindex: "-1", hidden: true }),
       h("div", { class: "field" }, h("label", { for: `${p}name`, text: "Club name" }), name, h("p", { class: "field__error", id: "name-error" })),
       h("div", { class: "field" }, h("label", { for: `${p}category`, text: "Category" }), category, h("p", { class: "field__error", id: "category-error" })),
+      h("div", { class: "field" }, h("label", { for: `${p}founded`, text: "Founded (year, optional)" }), founded, h("p", { class: "field__error", id: "founded_year-error" })),
       h("div", { class: "field" }, h("label", { for: `${p}description`, text: "Description" }), description, count, h("p", { class: "field__error", id: "description-error" })),
       h("label", { class: "switch" }, recruiting, h("span", { class: "switch__track", "aria-hidden": "true" }), h("span", { text: "Accepting new applications" })),
       h("div", { class: "form__actions" }, submit),
@@ -326,6 +332,7 @@ if (initLayout({ active: "dashboard", requireAuth: true })) {
         category: category.value,
         description: description.value.trim(),
         is_recruiting: recruiting.checked,
+        founded_year: founded.value ? Number(founded.value) : null,
       };
       if (payload.name.length < 3) return setFieldError(form, "name", "Name must be at least 3 characters.");
       if (!payload.category) return setFieldError(form, "category", "Choose a category.");

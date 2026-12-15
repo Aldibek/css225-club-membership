@@ -127,18 +127,28 @@ In Swagger, call `POST /api/auth/login`, copy `access_token` and paste it into *
 
 The Makefile has the same steps: `make install db migrate seed run test`.
 
-### Demo accounts
+### Demo data (based on real SDU clubs)
 
-All accounts are fictional; the password for every account is **`Demo12345`**.
+`scripts/seed.py` loads the clubs shown on [SDU Life](https://life.sdu.edu.kz/ru#clubs):
+club names, founding years, SDU categories (Creative, Music & Performance, Special interest,
+Research, Leadership, Policy makers & Debate, Charity) and **member counts match the public page**
+(for example Speaking Club 142, Qazaq DC 131, Vision Club 103). Descriptions are our own summaries.
+Member counts of INK Club, PandUP, GAP and Student Government are not public, so they are illustrative.
+
+**All people are fictional.** The real club leaders are not used; leaders and the ~620 members are
+generated demo accounts. The password for every account is **`Demo12345`**.
 
 | E-mail | Role in the demo |
 |---|---|
-| `aigerim@example.com` | Leader of *Robotics Lab* (2 pending applications) and *Green Campus Volunteers*; member of *Debate Society* |
-| `daniyar@example.com` | Leader of *Debate Society* and *Startup Garage* |
-| `arman@example.com` | Leader of *Campus Football League*; pending in *Robotics Lab* |
-| `alina@example.com` | Rejected by *Robotics Lab* (can re-apply), member of *Photography Collective* |
-| `timur@example.com` | Leader of *Chess Club* (not recruiting) |
+| `aigerim@example.com` | Leader of *Qazaq DC* (pending applications to review); member of *UNESCO Club*; pending in *Insomnium* |
+| `daniyar@example.com` | Leader of *Speaking Club*; member of *Insomnium* |
+| `alina@example.com` | Leader of *Demeu*; rejected by *Qazaq DC* (can re-apply); member of *Speaking Club* |
+| `madina@example.com` | Leader of *Vision Club* |
+| `asel@example.com` | Leader of *Student Government* (not recruiting) |
 | `admin@example.com` | Admin: can manage every club |
+
+Other leaders: `arman@` (League of Volunteers), `zarina@` (UNESCO Club), `timur@` (Insomnium),
+`dana@` (Sana IQ Club), `yerlan@` (INK Club), `kamila@` (PandUP), `nursultan@` (GAP), all `@example.com`.
 
 ## Deployment (Vercel)
 

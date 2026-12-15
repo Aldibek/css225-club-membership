@@ -10,9 +10,9 @@ and keep one logged out. Open the repository and the slides.
 - Architecture slide: Browser → FastAPI (routers → services) → SQLAlchemy → PostgreSQL. JWT auth, Argon2.
 
 ## 2–7 min · Live demo (Student 3 drives)
-1. Logged out: directory, search "robot", filter *Sports*, *recruiting only*. Show that data comes from `/api/clubs` (DevTools → Network).
-2. **alina**: open *Robotics Lab* (she was rejected) → apply again with a message → *My clubs* shows *Pending*.
-3. **aigerim**: *Leader dashboard* → *Robotics Lab* → approve alina, reject another → counts update.
+1. Logged out: directory of real SDU clubs (Speaking Club 142 members, Qazaq DC 131…), search "debate", filter *Charity*, *recruiting only*. Show that data comes from `/api/clubs` (DevTools → Network).
+2. **alina**: open *Qazaq DC* (she was rejected) → apply again with a message → *My clubs* shows *Pending*.
+3. **aigerim**: *Leader dashboard* → *Qazaq DC* → approve alina, reject another → member count 131 → 132.
 4. **alina**: club page now shows *You're a member* → member list.
 5. CRUD: aigerim creates a club, edits the description, closes recruitment, deletes it.
 6. Persistence: restart the backend (`Ctrl+C`, run again), reload → data is still there.

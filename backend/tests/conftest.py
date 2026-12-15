@@ -121,7 +121,7 @@ def make_club(client: TestClient) -> Callable[..., dict]:
         payload = {
             "name": name,
             "description": "We play chess every Friday evening.",
-            "category": "academic",
+            "category": "research",
             **overrides,
         }
         response = client.post("/api/clubs", json=payload, headers=headers)

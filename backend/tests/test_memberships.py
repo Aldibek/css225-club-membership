@@ -149,7 +149,7 @@ def test_leader_lists_applications_with_filter(client, club, leader, student, us
 
 
 def test_my_memberships_history(client, club, leader, student, make_club):
-    second = make_club(leader, name="Art Club", category="arts")
+    second = make_club(leader, name="Art Club", category="creative")
     first_app = apply(client, club, student).json()
     client.post(f"/api/applications/{first_app['id']}/approve", headers=leader)
     apply(client, second, student)

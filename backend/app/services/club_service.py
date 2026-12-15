@@ -8,12 +8,14 @@ from app.schemas.club import ClubCreate, ClubUpdate
 from app.services.permissions import ensure_can_manage_club
 
 CATEGORY_LABELS = {
-    ClubCategory.ACADEMIC: "Academic",
-    ClubCategory.TECHNOLOGY: "Technology",
+    ClubCategory.CREATIVE: "Creative",
+    ClubCategory.MUSIC_PERFORMANCE: "Music & Performance",
+    ClubCategory.SPECIAL_INTEREST: "Special interest",
+    ClubCategory.RESEARCH: "Research",
+    ClubCategory.LEADERSHIP: "Leadership",
+    ClubCategory.DEBATE: "Policy makers & Debate",
+    ClubCategory.CHARITY: "Charity",
     ClubCategory.SPORTS: "Sports",
-    ClubCategory.ARTS: "Arts",
-    ClubCategory.CULTURE: "Culture",
-    ClubCategory.VOLUNTEERING: "Volunteering",
     ClubCategory.OTHER: "Other",
 }
 

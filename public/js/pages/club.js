@@ -54,7 +54,9 @@ function render(club) {
           h("ul", { class: "facts" },
             h("li", {}, icon("crown"), h("span", { text: `Led by ${club.leader.full_name}` })),
             h("li", {}, icon("users"), h("span", { text: pluralize(club.member_count, "member") })),
-            h("li", {}, icon("calendar"), h("span", { text: `Since ${formatDate(club.created_at)}` })),
+            club.founded_year
+              ? h("li", {}, icon("calendar"), h("span", { text: `Founded ${club.founded_year}` }))
+              : null,
           ),
         ),
         h("h2", { class: "section__title", text: "About" }),
@@ -198,9 +200,9 @@ async function loadMembers(club, box) {
   renderLoading(box, { label: "Loading members…" });
   try {
     const members = await api(`/clubs/${club.id}/members`);
-    box.replaceChildren(
-      h("ul", { class: "member-list" },
-        members.map((m) =>
+    const LIMIT = club.showAllMembers ? Infinity : 24;
+    const list = h("ul", { class: "member-list" },
+        members.slice(0, LIMIT).map((m) =>
           h("li", { class: "member" },
             avatar(m.full_name),
             h("div", { class: "member__info" },
@@ -210,8 +212,17 @@ async function loadMembers(club, box) {
             m.role === "leader" ? h("span", { class: "badge badge--leader", text: "Leader" }) : null,
           ),
         ),
-      ),
     );
+    box.replaceChildren(list);
+    if (members.length > LIMIT) {
+      const more = h("button", { class: "btn btn--ghost btn--sm members__more", type: "button" },
+        `Show all ${members.length} members`);
+      more.addEventListener("click", () => {
+        club.showAllMembers = true;
+        loadMembers(club, box);
+      });
+      if (!club.showAllMembers) box.append(more);
+    }
     doneLoading(box);
   } catch (error) {
     renderError(box, error, () => loadMembers(club, box));
