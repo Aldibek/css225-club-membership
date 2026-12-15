@@ -2,6 +2,8 @@
 
 CSS 225 Web Programming Fundamentals · Final project · **Topic 9: Student Club Membership**
 
+**Live demo:** https://css225-club-membership.vercel.app · API docs: https://css225-club-membership.vercel.app/docs
+
 ClubHub is a web application where students discover campus clubs, apply to join them and
 track their applications, while club leaders create clubs, review applications, and manage
 their members.
