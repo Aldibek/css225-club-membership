@@ -244,6 +244,8 @@ Status codes: 400 rule violation · 401 not authenticated · 403 not allowed · 
 
 ## Team and contributions
 
+How the team splits the work (branches, merge requests, reviews, one brief per student): [docs/team/README.md](docs/team/README.md).
+
 | Member | Primary responsibility | Main contributions |
 |---|---|---|
 | Student 1 | Database models, relationships, migrations, ERD, database tests | *fill in* |
